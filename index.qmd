@@ -1,0 +1,39 @@
+---
+title: "HOLA MUNDO"
+author: "Daniel Arcos"
+format: html
+code-fold: true
+---
+
+# Datasets
+
+Vamos a utilizar el dataset de `carros` de vega_datasets, el cual contiene información sobre diferentes modelos de carros, incluyendo su consumo de combustible, número de cilindros, peso, entre otras características.
+
+
+```{python}
+import altair as alt
+from vega_datasets import data
+```
+
+# Autos
+
+```{python}
+cars = data.cars()
+cars.head()
+```
+
+# visualizacion de dispersion
+
+El grafico de la @fig-miles-weight muestra la relación entre el consumo de combustible (millas por galón) y el peso de los carros. Cada punto representa un carro, y al interactuar con el gráfico, se pueden ver los valores específicos de consumo de combustible y peso para cada punto.
+
+```{python}
+#| fig-cap: "Gráfico de dispersión entre el consumo de combustible y el peso de los carros."
+#| label: fig-miles-weight
+#| code-fold: false
+alt.Chart(cars).mark_point().encode(
+    x=('Miles_per_Gallon'),
+    y=('Weight_in_lbs'),
+    tooltip=[
+        'Miles_per_Gallon', 'Weight_in_lbs']
+).interactive()
+```

@@ -1,0 +1,9 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "HOLA MUNDO",
+    "section": "",
+    "text": "Datasets\nVamos a utilizar el dataset de carros de vega_datasets, el cual contiene información sobre diferentes modelos de carros, incluyendo su consumo de combustible, número de cilindros, peso, entre otras características.\n\n\nCode\nimport altair as alt\nfrom vega_datasets import data\n\n\n\n\nAutos\n\n\nCode\ncars = data.cars()\ncars.head()\n\n\n\n\n\n\n\n\n\nName\nMiles_per_Gallon\nCylinders\nDisplacement\nHorsepower\nWeight_in_lbs\nAcceleration\nYear\nOrigin\n\n\n\n\n0\nchevrolet chevelle malibu\n18.0\n8\n307.0\n130.0\n3504\n12.0\n1970-01-01\nUSA\n\n\n1\nbuick skylark 320\n15.0\n8\n350.0\n165.0\n3693\n11.5\n1970-01-01\nUSA\n\n\n2\nplymouth satellite\n18.0\n8\n318.0\n150.0\n3436\n11.0\n1970-01-01\nUSA\n\n\n3\namc rebel sst\n16.0\n8\n304.0\n150.0\n3433\n12.0\n1970-01-01\nUSA\n\n\n4\nford torino\n17.0\n8\n302.0\n140.0\n3449\n10.5\n1970-01-01\nUSA\n\n\n\n\n\n\n\n\n\nvisualizacion de dispersion\nEl grafico de la Figure 1 muestra la relación entre el consumo de combustible (millas por galón) y el peso de los carros. Cada punto representa un carro, y al interactuar con el gráfico, se pueden ver los valores específicos de consumo de combustible y peso para cada punto.\n\nalt.Chart(cars).mark_point().encode(\n    x=('Miles_per_Gallon'),\n    y=('Weight_in_lbs'),\n    tooltip=[\n        'Miles_per_Gallon', 'Weight_in_lbs']\n).interactive()\n\n\n\n\n\n\n\n\n\nFigure 1: Gráfico de dispersión entre el consumo de combustible y el peso de los carros."
+  }
+]
